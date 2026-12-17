@@ -57,6 +57,4 @@ I built a local workspace for assessing cryptographic migration readiness and re
 
 ## Get in touch
 
-I'm open to **AI Engineer, AI Product Engineer and Full Stack Engineer** roles, remote or hybrid in Mexico City. I work in Spanish (native) and English (C1).
-
 [Email me](hola@feligarcia.site) · [Connect on LinkedIn](https://www.linkedin.com/in/luis-felipe-garciarom/)
