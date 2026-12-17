@@ -1,60 +1,62 @@
 # Luis Felipe García
 
-**AI Engineer & Fullstack Developer** · Mexico City (CST — overlaps US time zones)
+**AI Engineer & Full Stack Developer** · Mexico City (UTC−6) · Overlap with US time zones
 
-I build and operate AI systems that survive contact with real users. My focus is the part that decides whether an agent actually works in production: reproducible evaluation, LLM tracing and observability, guardrails, human-in-the-loop review, and cost and latency control.
+[Portfolio](https://www.feligarcia.site/en) · [LinkedIn](https://www.linkedin.com/in/luis-felipe-garciarom/) · [fell.gar20@gmail.com](mailto:fell.gar20@gmail.com)
 
-Backed by 3 years of fullstack engineering in Python, TypeScript and Go — owning features end to end, from scope definition with Product through architecture decisions, implementation and code review — and 5 prior years in data analysis and project management that shape how I frame technical work against business constraints.
+I build web applications and AI agents with Python, TypeScript and Go. When I design an agent, I start with a question. **What evidence does it need to act, and when should it ask a person for help?**
 
-[feligarcia.site](https://www.feligarcia.site/) · [LinkedIn](https://www.linkedin.com/in/luis-felipe-garciarom/) · fell.gar20@gmail.com
+At **Kunzapp**, I work with Product to define requirements, make architecture decisions and ship features across the frontend, Go services and event-driven AWS workflows. The Go and PostgreSQL services I built cut average API response time by **25%**. I also built and maintain a Vue.js Chrome extension used by **1,000+ active users**.
 
----
+I have over three years of full stack engineering experience. My earlier work in data analysis and project management still shapes how I design software, especially when a team needs to understand the evidence behind a recommendation.
 
-## Selected work
+## Selected independent projects
 
-### [OpsPilot AI](https://github.com/fellgar246/project-opspilot-nextjs-fastapi) — incident investigation agent with evaluation gates
-Agents that look correct in a demo fail on ambiguous or adversarial input, and without evaluation there is no way to know when a change makes them worse.
+### [OpsPilot AI](https://github.com/fellgar246/project-opspilot-nextjs-fastapi) · Incident investigation
 
-A human-in-the-loop agent that investigates incidents, proposes hypotheses and drafts postmortems — gated by a reproducible evaluation suite of 30+ cases covering ambiguous signals, insufficient evidence, undeterminable root cause and prompt injection. Every change is measured against the same gate before it ships, every agent decision is traceable end to end, and approvals stay with a human.
+What should an agent report when the evidence points to two equally plausible causes?
 
-`Python` `FastAPI` `LangGraph` `Langfuse` `Next.js` `Docker` `OpenTelemetry` `Prometheus` `Grafana` `Loki`
+OpsPilot investigates incidents, proposes hypotheses and drafts postmortems for human review. I built a **30-case evaluation suite** that tests how the agent handles ambiguous signals, missing evidence, unknown root causes and prompt injection. Langfuse traces let me inspect the decisions behind a failed case alongside service logs and metrics.
 
-### [LegalMove Pro](https://github.com/fellgar246/legalmove-pro) — AI contract amendment review · live public demo
-Reviewing a contract amendment against its original is slow, manual and easy to get wrong — but a model's output cannot be trusted as a final legal answer.
+`Python` `FastAPI` `LangGraph` `Langfuse` `Next.js` `OpenTelemetry` `Prometheus` `Grafana` `Loki`
 
-An asynchronous pipeline that compares both documents and returns structured changes, risk flags and human-review recommendations, with a queue-based worker and infrastructure defined in Terraform. Designed to route its output to human review rather than replace it, and deployed publicly with a mock mode that keeps the demo reproducible at zero model cost.
+### [AgentTrust](https://github.com/fellgar246/agenttrust) · AI agent evaluation in CI
 
-`Go` `Next.js` `PostgreSQL` `Azure Container Apps` `Blob Storage` `Service Bus` `Terraform` `OpenAI`
+An agent passes 12 out of 12 trials. Is that enough evidence to ship?
 
-### [FitTrack AI](https://github.com/fellgar246/project-fittrack-ai) — AI recommendations in a deployed cloud-native app
-Shipping AI features means running them safely: persisted model output, private user data, and infrastructure that can be rebuilt on demand.
+I built a Python CLI that runs adversarial tests against agents in an isolated Docker environment. It reports confidence intervals alongside pass rates. The **CI check can block a release even when every trial passes** if the sample is too small to support the required reliability threshold.
 
-A full-stack application with persisted Azure OpenAI recommendations and direct-to-storage uploads secured by short-lived user-delegation SAS tokens. 100 backend and 319 client tests run in CI, with infrastructure managed through Terraform and OIDC-authenticated deployments.
+`Python` `LangGraph` `Docker` `GitHub Actions`
 
-`Python` `FastAPI` `Flutter` `Azure OpenAI` `Azure Container Apps` `Terraform` `GitHub Actions (OIDC)`
+### [DataPulse AI](https://github.com/fellgar246/datapulseai) · Data incident response
 
----
+DataPulse detects data quality issues, investigates the cause and proposes a fix. A reviewer can inspect a dry run and a rollback plan before approving any changes. I evaluated the workflow across **21 isolated incident replays**.
 
-## Stack
+`LangGraph` `Dagster` `dbt` `DuckDB` `Docker Compose`
 
-**AI Engineering** — LangGraph, LangChain, Langfuse, RAG, agent design, human-in-the-loop workflows, LLM evaluation suites, tracing and observability, guardrails, prompt engineering, structured outputs, cost and latency control
+### [LegalMove Pro](https://github.com/fellgar246/legalmove-pro) · Contract amendment review
 
-**Languages** — Python, TypeScript, Go, SQL
+I built an asynchronous workflow that compares a contract amendment with the original agreement. A background worker processes documents through Azure Service Bus and returns structured changes and risk flags for a reviewer. A mock mode lets developers run the workflow without paying for model calls.
 
-**Backend** — FastAPI, Node.js, REST APIs, event-driven architecture, PostgreSQL, DynamoDB, Redis
+`Go` `Next.js` `PostgreSQL` `OpenAI` `Azure Container Apps` `Blob Storage` `Service Bus` `Terraform`
 
-**Frontend** — React, Next.js, Vue, Jest, Vitest
+### [QuantumGuard AI](https://github.com/fellgar246/quantumguard-ai) · Post-quantum cryptography readiness
 
-**Cloud & Infrastructure** — AWS (Lambda, SQS, DynamoDB), Azure (Container Apps, Blob Storage, Service Bus), Docker, Terraform, GitHub Actions, CI/CD
+I built a local workspace for assessing cryptographic migration readiness and reviewing migration plans. Each approval is tied to the **hash of the exact revision** a person reviewed. Editing the plan invalidates that approval. The workspace includes 14 security controls that run offline.
 
-**Observability** — OpenTelemetry, Prometheus, Grafana, Loki
+`FastAPI` `Go` `pgvector` `CycloneDX` `Docker Compose`
 
----
+## Technical skills
 
-## Currently
+- **Languages** · Python, TypeScript, JavaScript, Go, SQL
+- **AI engineering** · LangGraph, LangChain, OpenAI, Azure OpenAI, retrieval-augmented generation (RAG), structured outputs, LLM evaluation, guardrails, human-in-the-loop workflows
+- **Frontend** · React, Next.js, Vue.js, Chrome extensions, Jest, Vitest
+- **Backend and data** · FastAPI, Node.js, REST APIs, PostgreSQL, DynamoDB, Redis, pgvector, Dagster, dbt, DuckDB
+- **Cloud and delivery** · AWS Lambda, SQS, Azure Container Apps, Blob Storage, Service Bus, Docker, Terraform, GitHub Actions, CI/CD
+- **Observability** · Langfuse, OpenTelemetry, Prometheus, Grafana, Loki
 
-Fullstack Developer at **Kunzapp**, building Go services and event-driven AWS workflows, and maintaining a Vue Chrome extension with 1,000+ active users.
+## Get in touch
 
-Open to AI Engineering roles — remote or Mexico City, US time zones.
+I'm open to **AI Engineer, AI Product Engineer and Full Stack Engineer** roles, remote or hybrid in Mexico City. I work in Spanish (native) and English (C1).
 
-Spanish (native) · English (C1)
+[Email me](hola@feligarcia.site) · [Connect on LinkedIn](https://www.linkedin.com/in/luis-felipe-garciarom/)
